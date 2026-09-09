@@ -4,6 +4,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from './routes/authRoutes.js';
 import restaurantRoutes from './routes/restaurantRoutes.js';
+import bookingRouter from './routes/bookingRoutes.js';
 
 const app = express();
 
@@ -22,6 +23,8 @@ app.get('/', (req: Request, res: Response) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
+app.use('/api/bookings', bookingRouter);
+
 
 // global error handler
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {

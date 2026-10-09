@@ -5,7 +5,7 @@ import connectDB from "./config/db.js";
 import authRoutes from './routes/authRoutes.js';
 import restaurantRoutes from './routes/restaurantRoutes.js';
 import bookingRouter from './routes/bookingRoutes.js';
-
+import ownerRouter from './routes/ownerRoutes.js';
 const app = express();
 
 // Connect to MongoDB
@@ -24,6 +24,7 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/bookings', bookingRouter);
+app.use('/api/owner', ownerRouter);
 
 
 // global error handler

@@ -6,6 +6,7 @@ import authRoutes from './routes/authRoutes.js';
 import restaurantRoutes from './routes/restaurantRoutes.js';
 import bookingRouter from './routes/bookingRoutes.js';
 import ownerRouter from './routes/ownerRoutes.js';
+import adminRouter from './routes/adminRoutes.js';
 const app = express();
 
 // Connect to MongoDB
@@ -25,7 +26,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/bookings', bookingRouter);
 app.use('/api/owner', ownerRouter);
-
+app.use('/api/admin', adminRouter);
 
 // global error handler
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
